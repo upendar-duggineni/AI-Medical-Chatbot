@@ -1,0 +1,88 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg text-text font-sans min-h-screen antialiased;
+    background:
+      radial-gradient(ellipse at 12% 0%, rgba(52, 201, 173, .11), transparent 34rem),
+      radial-gradient(ellipse at 100% 100%, rgba(52, 126, 153, .10), transparent 34rem),
+      #09131b;
+  }
+  :focus-visible {
+    outline: 2px solid theme("colors.accent.DEFAULT");
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Prose block used inside bot messages so react-markdown renders nicely */
+  .prose-bot {
+    @apply leading-relaxed text-text;
+  }
+  .prose-bot p { @apply mb-3 last:mb-0; }
+  .prose-bot ul,
+  .prose-bot ol { @apply mb-3 pl-5 last:mb-0; }
+  .prose-bot ul { @apply list-disc; }
+  .prose-bot ol { @apply list-decimal; }
+  .prose-bot li { @apply my-1; }
+  .prose-bot h1,
+  .prose-bot h2,
+  .prose-bot h3,
+  .prose-bot h4 {
+    @apply font-display font-semibold mt-4 mb-1 text-base leading-snug;
+  }
+  .prose-bot a { @apply text-accent underline underline-offset-2 hover:text-accent-strong; }
+  .prose-bot code { @apply bg-card-raised px-1.5 py-0.5 rounded text-[0.88em]; }
+  .prose-bot blockquote {
+    @apply border-l-[3px] border-accent-strong pl-3 text-muted mb-3;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl font-bold
+           bg-gradient-to-br from-accent to-accent-strong text-accent-ink
+           px-5 py-3 transition hover:brightness-110 active:translate-y-px
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-lg border border-line
+           bg-white/[.025] px-3 py-2 text-sm font-semibold text-text
+           transition hover:bg-accent/10 hover:border-accent-strong active:translate-y-px;
+  }
+  .pill {
+    @apply inline-flex items-center rounded-full border border-line bg-surface
+           px-3 py-1 text-xs font-semibold text-muted whitespace-nowrap;
+  }
+  .pill-ok {
+    @apply pill text-emerald-200 bg-emerald-500/10 border-emerald-400/30;
+  }
+  .pill-bad {
+    @apply pill text-rose-200 bg-rose-900/20 border-rose-400/30;
+  }
+}
+
+/* Thin custom scrollbars */
+.scrollbar-slim {
+  scrollbar-color: #34515d transparent;
+  scrollbar-width: thin;
+}
+.scrollbar-slim::-webkit-scrollbar { width: 8px; }
+.scrollbar-slim::-webkit-scrollbar-thumb { background: #2b4652; border-radius: 99px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,35 +1,83 @@
-﻿# Environment variables
+
+# ==============================
+# ENVIRONMENT VARIABLES & SECRETS
+# ==============================
 .env
 .env.*
 !.env.example
+!.env.production.example
 
-# Python
+# ==============================
+# PYTHON / FASTAPI BACKEND
+# ==============================
 __pycache__/
 *.py[cod]
+*.pyo
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .venv/
 venv/
+ENV/
+*.egg-info/
+build/
+.pytest_cache/
 
-# Node
+# ==============================
+# NODE / REACT FRONTEND
+# ==============================
 node_modules/
 frontend/node_modules/
 frontend/dist/
+dist/
+.npm/
 
-# Logs and temporary files
+# ==============================
+# LOCAL DATABASES
+# ==============================
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+
+# ==============================
+# CACHE & TEMPORARY FILES
+# ==============================
 *.log
+*.tmp
+*.bak
+*.cache
 .DS_Store
+Thumbs.db
+git_status.txt
 
-# IDE
+# ==============================
+# MEDICAL DATA / MODEL CACHE
+# ==============================
+backend/data/semantic_cache/
+backend/data/drug_cache/
+backend/data/cache/
+
+# ==============================
+# IDE SETTINGS
+# ==============================
 .vscode/
 .idea/
+*.swp
 
-# Local model and temporary files
-*.pkl
-*.bak
-git_status.txt
-old
-python
-type
+# ==============================
+# DOCKER
+# ==============================
+.docker/
 
-# Local evaluation cache
-data/semantic_cache/
+# ==============================
+# TEST / COVERAGE
+# ==============================
+.coverage
+htmlcov/
+coverage.xml
+
+# ==============================
+# LOCAL BACKUPS
+# ==============================
+frontend_backup/

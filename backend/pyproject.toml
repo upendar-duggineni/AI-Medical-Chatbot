@@ -1,0 +1,28 @@
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-ra --tb=short"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = [
+    "E501",  # line length handled by formatter
+    "B008",  # FastAPI Depends() in defaults is idiomatic
+    "B904",  # FastAPI HTTPException re-raising rarely needs `from exc`
+    "B905",  # zip strict= not needed for equal-length deliberate pairings
+    "E402",  # load_dotenv() + conftest env setup must run before other imports
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["F401", "F841"]
+# Pre-existing dead branches surfaced by Phase 1 analysis; cleanup is a separate task.
+"app/rag/tools.py" = ["F841"]
+"app/rag/agent.py" = ["F841"]

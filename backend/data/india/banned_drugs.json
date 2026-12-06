@@ -1,0 +1,61 @@
+{
+  "country": "IN",
+  "source": "CDSCO (Central Drugs Standard Control Organization) — notable banned Fixed-Dose Combinations (FDCs) and prohibited ingredients. This is a curated subset for safety checks; it is not a legal register.",
+  "last_reviewed": "2026-12-06",
+  "note": "If a drug appears here, the chatbot must refuse to recommend or describe its use beyond stating that the drug/combination has been prohibited in India.",
+  "banned_ingredients": [
+    "phenylpropanolamine",
+    "nimesulide-paracetamol injection",
+    "analgin",
+    "cisapride",
+    "rimonabant",
+    "letrozole for infertility in women",
+    "piperazine",
+    "rofecoxib",
+    "valdecoxib",
+    "tegaserod",
+    "sibutramine",
+    "furazolidone",
+    "nitrofurazone",
+    "serrapeptase"
+  ],
+  "banned_fdcs": [
+    {
+      "combination": "Nimesulide + Paracetamol (dispersible)",
+      "prohibited_year": 2016,
+      "notes": "Banned under Section 26A of the Drugs and Cosmetics Act for safety reasons."
+    },
+    {
+      "combination": "Chlorpheniramine Maleate + Codeine Syrup",
+      "prohibited_year": 2016,
+      "notes": "Part of the 344 FDCs banned by MoHFW gazette notification."
+    },
+    {
+      "combination": "Paracetamol + Phenylephrine + Caffeine (specific strengths)",
+      "prohibited_year": 2018,
+      "notes": "Certain combinations prohibited for safety."
+    },
+    {
+      "combination": "Pholcodine-containing cough preparations",
+      "prohibited_year": 2023,
+      "notes": "Withdrawn due to hypersensitivity risk."
+    },
+    {
+      "combination": "Metformin + Pioglitazone + Glimepiride (triple FDC, specific strengths)",
+      "prohibited_year": 2018,
+      "notes": "Certain triple-combination FDCs restricted."
+    }
+  ],
+  "controlled_schedule_h1": [
+    "codeine",
+    "diazepam",
+    "alprazolam",
+    "ciprofloxacin",
+    "levofloxacin",
+    "moxifloxacin",
+    "azithromycin",
+    "amoxicillin + clavulanic acid",
+    "tramadol",
+    "buprenorphine"
+  ]
+}

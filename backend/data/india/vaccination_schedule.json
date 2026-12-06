@@ -1,0 +1,87 @@
+{
+  "country": "IN",
+  "source": "Universal Immunisation Programme (UIP), Ministry of Health & Family Welfare, Government of India",
+  "last_reviewed": "2026-12-06",
+  "schedule": [
+    {
+      "age": "At birth",
+      "vaccines": [
+        {"name": "BCG", "disease": "Tuberculosis"},
+        {"name": "OPV-0", "disease": "Polio"},
+        {"name": "Hepatitis B birth dose", "disease": "Hepatitis B"}
+      ]
+    },
+    {
+      "age": "6 weeks",
+      "vaccines": [
+        {"name": "OPV-1", "disease": "Polio"},
+        {"name": "Pentavalent-1 (DPT + HepB + Hib)", "disease": "Diphtheria, Pertussis, Tetanus, Hepatitis B, Hib"},
+        {"name": "Rotavirus-1", "disease": "Rotavirus diarrhoea"},
+        {"name": "fIPV-1", "disease": "Polio (inactivated)"},
+        {"name": "PCV-1", "disease": "Pneumococcal disease"}
+      ]
+    },
+    {
+      "age": "10 weeks",
+      "vaccines": [
+        {"name": "OPV-2", "disease": "Polio"},
+        {"name": "Pentavalent-2", "disease": "DPT + HepB + Hib"},
+        {"name": "Rotavirus-2", "disease": "Rotavirus"}
+      ]
+    },
+    {
+      "age": "14 weeks",
+      "vaccines": [
+        {"name": "OPV-3", "disease": "Polio"},
+        {"name": "Pentavalent-3", "disease": "DPT + HepB + Hib"},
+        {"name": "Rotavirus-3", "disease": "Rotavirus"},
+        {"name": "fIPV-2", "disease": "Polio (inactivated)"},
+        {"name": "PCV-2", "disease": "Pneumococcal disease"}
+      ]
+    },
+    {
+      "age": "9–12 months",
+      "vaccines": [
+        {"name": "MR-1 (Measles–Rubella)", "disease": "Measles, Rubella"},
+        {"name": "JE-1 (in endemic states)", "disease": "Japanese Encephalitis"},
+        {"name": "Vitamin A (1st dose)", "disease": "Vitamin A deficiency"},
+        {"name": "PCV Booster", "disease": "Pneumococcal disease"}
+      ]
+    },
+    {
+      "age": "16–24 months",
+      "vaccines": [
+        {"name": "DPT Booster-1", "disease": "Diphtheria, Pertussis, Tetanus"},
+        {"name": "OPV Booster", "disease": "Polio"},
+        {"name": "MR-2", "disease": "Measles, Rubella"},
+        {"name": "JE-2 (endemic states)", "disease": "Japanese Encephalitis"},
+        {"name": "Vitamin A (2nd–9th dose at 6-month intervals until 5 years)", "disease": "Vitamin A deficiency"}
+      ]
+    },
+    {
+      "age": "5–6 years",
+      "vaccines": [{"name": "DPT Booster-2", "disease": "Diphtheria, Pertussis, Tetanus"}]
+    },
+    {
+      "age": "10 years",
+      "vaccines": [{"name": "Td", "disease": "Tetanus, Diphtheria"}]
+    },
+    {
+      "age": "16 years",
+      "vaccines": [{"name": "Td", "disease": "Tetanus, Diphtheria"}]
+    },
+    {
+      "age": "Pregnant women",
+      "vaccines": [
+        {"name": "Td-1 (early pregnancy)", "disease": "Tetanus, Diphtheria"},
+        {"name": "Td-2 (4 weeks after Td-1)", "disease": "Tetanus, Diphtheria"},
+        {"name": "Td Booster (if previously vaccinated within 3 years)", "disease": "Tetanus, Diphtheria"}
+      ]
+    }
+  ],
+  "notes": [
+    "Schedule reflects UIP catch-up and routine immunisation.",
+    "HPV, varicella, hepatitis A, typhoid, meningococcal, rotavirus (private), and influenza are optional or recommended in IAP schedule but not part of UIP.",
+    "Always confirm the latest schedule at https://nhm.gov.in and consult a pediatrician."
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "country": "IN",
+  "source": "Government of India emergency services (Ministry of Home Affairs + MoHFW)",
+  "last_reviewed": "2026-12-06",
+  "numbers": [
+    {
+      "key": "unified_emergency",
+      "number": "112",
+      "name": "Unified Emergency Response",
+      "service": ["police", "fire", "ambulance", "women", "disaster"],
+      "notes": "Single number for all emergencies, India-wide. Replaces 100, 101, 102, 108 in states where ERSS is live.",
+      "free": true
+    },
+    {
+      "key": "ambulance_national",
+      "number": "108",
+      "name": "Emergency Response Ambulance (EMRI)",
+      "service": ["ambulance"],
+      "notes": "Primary ambulance line in most states.",
+      "free": true
+    },
+    {
+      "key": "ambulance_free",
+      "number": "102",
+      "name": "Free Ambulance Service",
+      "service": ["ambulance", "maternal", "neonatal"],
+      "notes": "Focus on pregnant women, infants and poor patients.",
+      "free": true
+    },
+    {
+      "key": "mental_health_crisis",
+      "number": "14416",
+      "name": "Tele-MANAS",
+      "service": ["mental_health", "suicide_prevention"],
+      "notes": "MoHFW national mental health helpline. 24x7, 20+ Indian languages. Also 1800-891-4416 toll-free.",
+      "free": true
+    },
+    {
+      "key": "mental_health_alt",
+      "number": "1800-599-0019",
+      "name": "KIRAN Mental Health Helpline",
+      "service": ["mental_health"],
+      "notes": "Ministry of Social Justice helpline (MSJE).",
+      "free": true
+    },
+    {
+      "key": "poison_control",
+      "number": "1800-116-117",
+      "name": "National Poisons Information Centre (AIIMS)",
+      "service": ["poisoning", "overdose"],
+      "notes": "AIIMS New Delhi. Also use 112 if urgent.",
+      "free": true
+    },
+    {
+      "key": "child_helpline",
+      "number": "1098",
+      "name": "CHILDLINE India",
+      "service": ["child_abuse", "child_in_need"],
+      "notes": "Children in distress or needing urgent help.",
+      "free": true
+    },
+    {
+      "key": "women_helpline",
+      "number": "181",
+      "name": "Women Helpline",
+      "service": ["women_in_distress", "domestic_violence"],
+      "notes": "National helpline for women facing violence or needing emergency support.",
+      "free": true
+    },
+    {
+      "key": "senior_citizens",
+      "number": "14567",
+      "name": "Elderline",
+      "service": ["senior_citizens"],
+      "notes": "Helpline for senior citizens (SACRED scheme).",
+      "free": true
+    },
+    {
+      "key": "ayushman_bharat",
+      "number": "14555",
+      "name": "Ayushman Bharat PM-JAY Helpline",
+      "service": ["health_insurance", "scheme_info"],
+      "notes": "Pradhan Mantri Jan Arogya Yojana. Also 1800-111-565.",
+      "free": true
+    },
+    {
+      "key": "blood_services",
+      "number": "104",
+      "name": "State Health Helpline (104)",
+      "service": ["health_info", "blood_bank"],
+      "notes": "State-level non-emergency health advice line in most states (NHM).",
+      "free": true
+    },
+    {
+      "key": "disaster_management",
+      "number": "1078",
+      "name": "National Disaster Management Authority Control Room",
+      "service": ["disaster"],
+      "notes": "NDMA operations centre.",
+      "free": true
+    }
+  ]
+}
