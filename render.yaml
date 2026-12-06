@@ -1,0 +1,99 @@
+# Render Blueprint — deploys the FastAPI backend as a web service.
+# Create → New → Blueprint → point at this repo. Render reads this file.
+# Secrets are NOT in this file: fill them in the Render dashboard
+# (Environment tab) after the first deploy.
+
+services:
+  - type: web
+    name: ai-medical-chatbot-api
+    runtime: python
+    plan: free
+    region: oregon        # change to singapore / frankfurt if you prefer
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/ask/status
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.10.14"
+
+      # --- Mongo ---
+      # Set this in the Render dashboard to your Atlas SRV URL.
+      - key: MONGO_URL
+        sync: false
+      - key: MONGO_DB
+        value: medchat
+
+      # --- JWT ---
+      # Generate once with: python -c "import secrets; print(secrets.token_urlsafe(64))"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_ACCESS_TTL_MIN
+        value: "30"
+      - key: JWT_REFRESH_TTL_DAYS
+        value: "14"
+
+      # --- Gemini (LLM + embeddings) ---
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash
+      - key: GEMINI_FALLBACK_MODELS
+        value: gemini-3.8-flash
+      - key: GEMINI_EMBEDDING_MODEL
+        value: gemini-embedding-001
+
+      # --- RAG ---
+      - key: ENABLE_RAG
+        value: "true"
+      - key: RAG_RETRIEVAL_MODE
+        value: auto
+      - key: RAG_MIN_COVERAGE
+        value: "0.40"
+      - key: RAG_TITLE_BOOST
+        value: "1.8"
+      - key: AGENT_POLICY
+        value: rules
+      - key: RAG_QUERY_REWRITE
+        value: "false"
+
+      # --- Pinecone ---
+      - key: PINECONE_API_KEY
+        sync: false
+      - key: PINECONE_INDEX
+        value: rag-demo-vectors-raw
+      - key: PINECONE_NAMESPACE
+        value: medchat
+      - key: PINECONE_CLOUD
+        value: aws
+      - key: PINECONE_REGION
+        value: us-east-1
+      - key: EMBEDDING_DIM
+        value: "768"
+      - key: PINECONE_NAMESPACE_MEDLINEPLUS_DRUGS
+        value: medlineplus-drugs
+      - key: PINECONE_NAMESPACE_DAILYMED_LABELS
+        value: dailymed-labels
+      - key: PINECONE_NAMESPACE_WHO_FACTSHEETS
+        value: who-factsheets
+
+      # --- Drug knowledge sources ---
+      - key: ENABLE_DRUG_RAG
+        value: "true"
+      - key: RXNORM_BASE_URL
+        value: https://rxnav.nlm.nih.gov/REST
+      - key: DAILYMED_BASE_URL
+        value: https://dailymed.nlm.nih.gov/dailymed/services/v2
+      - key: OPENFDA_BASE_URL
+        value: https://api.fda.gov/drug
+      - key: DAILYMED_TOP_N
+        value: "500"
+      - key: DRUG_CACHE_DIR
+        value: data/drug_cache
+
+      # --- CORS ---
+      # Set this to your Vercel URL after frontend is deployed,
+      # e.g. https://your-project.vercel.app
+      - key: FRONTEND_URL
+        sync: false
