@@ -24,7 +24,7 @@ const WELCOME = {
 const EXAMPLES = [
   { icon: "🤕", text: "I have a headache", hint: "Common causes & self-care" },
   { icon: "🌬️", text: "What are the symptoms of asthma?", hint: "MedlinePlus overview" },
-  { icon: "🩸", text: "How is diabetes treated?", hint: "Lifestyle, medicines, monitoring" },
+  { icon: "🤧", text: "How do I treat a cold at home?", hint: "Self-care & when to see a doctor" },
   { icon: "🌡️", text: "My baby has a fever", hint: "When to call a doctor" },
 ];
 
