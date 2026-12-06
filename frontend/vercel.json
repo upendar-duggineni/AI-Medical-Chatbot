@@ -7,7 +7,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://ai-medical-chatbot-api.onrender.com/api/:path*"
+      "destination": "https://ai-medical-chatbot-4usq.onrender.com/api/:path*"
     },
     {
       "source": "/(.*)",
