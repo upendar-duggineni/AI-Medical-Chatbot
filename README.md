@@ -30,10 +30,18 @@ Turn pipeline (every message):
 
 ```
 GUARD (regex safety)  ->  UNDERSTAND (intent + profile)  ->
-DECIDE (follow-up | retrieve | assess)  ->  ANSWER (grounded + cited)
+DECIDE (scope chip | follow-up | retrieve | assess)  ->
+ANSWER (grounded + cited, scoped to the user's intent, length-budgeted)
 ```
 
 Safety is deterministic and runs **before** the LLM, so emergency and crisis responses never depend on model behavior.
+
+Info questions pass through a rules-based intent classifier
+(`backend/app/rag/intent.py`). A bare topic ("diabetes") triggers one short
+scoping question with six tappable chips; a scoped question ("symptoms of
+dengue") skips the chips and answers directly. Each intent carries its own
+word budget and format — see `INTENT_BUDGETS` in
+`backend/app/core/system_prompt.py`.
 
 ---
 
@@ -133,9 +141,10 @@ See [`backend/.env.example`](backend/.env.example) for the full list. Key ones:
 | Variable            | Purpose                                 |
 |---------------------|-----------------------------------------|
 | `GEMINI_API_KEY`    | Gemini LLM + embeddings                 |
-| `GEMINI_MODEL`      | Primary model (default `gemini-2.0-flash`) |
+| `GEMINI_MODEL`      | Primary model (default `gemini-3.8-flash`) |
 | `ENABLE_RAG`        | Enable the `/api/agent/chat` RAG routes |
 | `AGENT_POLICY`      | `rules` (default) or `llm`              |
+| `RAG_LLM_INTENT`    | `true` (default) runs a Gemini fallback classifier only when the rules intent classifier returns `ambiguous`. Set to `false` to stay strictly rules-based. |
 | `MONGO_URL`         | MongoDB connection string (Phase 2+)    |
 | `JWT_SECRET`        | Access/refresh token signing (Phase 2+) |
 | `PINECONE_API_KEY`  | Vector store (Phase 3+)                 |
@@ -153,6 +162,7 @@ See [`backend/.env.example`](backend/.env.example) for the full list. Key ones:
 - [x] **Phase 7a** — Drug knowledge sources: RxNorm, openFDA, Orange Book, query router, 4 new API endpoints
 - [x] **Phase 7b** — Drug vectors upserted to Pinecone (77 MedlinePlus + 78 DailyMed), 48,990 Orange Book rows, namespace-aware retrieval
 - [x] **Phase 8** — India knowledge: WHO fact sheets (244 vectors), curated CDSCO banned-drug list, UIP vaccination schedule, 12 Indian emergency numbers, India-context query routing
+- [x] **Phase 9** — Intent-scoped answers: rules-based intent classifier, one-tap scoping chips (symptoms / causes / treatment / prevention / when-to-worry / self-care / summary), per-intent length budgets with a "want more on..." closer, and a tiny optional Gemini fallback for ambiguous phrasings
 
 ### India knowledge sources
 
