@@ -141,6 +141,7 @@ async def agent_chat(
         "sources": result.get("sources", []),
         "red_flags": result.get("red_flags", []),
         "next_step": result.get("next_step"),
+        "followup_options": result.get("followup_options", []),
         "drug_route": drug_route,
         "fda_recalls": recalls_side,
         "india_banned": india_banned_warnings,

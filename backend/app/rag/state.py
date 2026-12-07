@@ -29,6 +29,18 @@ class SessionState:
     risk: str | None = None                         # self_care | see_doctor | see_doctor_soon | emergency
     flags_shown: set = field(default_factory=set)      # red-flag warnings already shown in this case
     pending_flags: list = field(default_factory=list)  # warnings to attach to the reply being built
+    # Clarify-first fallback: when retrieval returns no good source, we ask the
+    # user a focused follow-up instead of surrendering, then combine their reply
+    # with the original query on the next turn.
+    clarify_original: str | None = None
+    clarify_attempts: int = 0
+    # Intent-routing state for info questions. When the user names a topic but
+    # not an aspect (symptoms/causes/...), we save the topic and ask which
+    # aspect they want. Their reply fills pending_intent and we answer at that
+    # scope.
+    pending_topic: str | None = None
+    pending_intent: str | None = None
+    intent_offered: bool = False
     updated: float = field(default_factory=time.time)
 
     def reset_case(self):
@@ -37,6 +49,8 @@ class SessionState:
         self.severity, self.age_group, self.risk = None, None, None
         self.followups_asked, self.awaiting, self.assessed = 0, False, False
         self.flags_shown = set()
+        self.clarify_original, self.clarify_attempts = None, 0
+        self.pending_topic, self.pending_intent, self.intent_offered = None, None, False
 
     def public(self) -> dict:
         return {
@@ -46,6 +60,8 @@ class SessionState:
             "age_group": self.age_group,
             "followups_asked": self.followups_asked,
             "risk": self.risk,
+            "pending_topic": self.pending_topic,
+            "pending_intent": self.pending_intent,
         }
 
 

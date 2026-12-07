@@ -154,8 +154,13 @@ def _retrieve(
     return hits
 
 
-def ask(question: str, use_llm: bool = True) -> dict:
-    """Run safety checks, retrieve evidence, and generate a grounded response."""
+def ask(question: str, use_llm: bool = True, intent: str = "overview") -> dict:
+    """Run safety checks, retrieve evidence, and generate a grounded response.
+
+    ``intent`` controls the scope + length budget used by the answer generator
+    (see core.system_prompt.INTENT_BUDGETS). Callers that don't yet classify
+    intent can leave it at the default and get overview-length answers.
+    """
     q = (question or "").strip()
 
     if not q:
@@ -292,6 +297,7 @@ def ask(question: str, use_llm: bool = True) -> dict:
         good,
         verdict.get("personal", False),
         use_llm,
+        intent=intent,
     )
 
     if mode == "no_answer" or not answer_text or not answer_text.strip():

@@ -19,9 +19,22 @@ import logging
 import os
 import re
 
+from ..core.system_prompt import (
+    SCOPING_CHIPS,
+    SCOPING_QUESTION_TEMPLATE,
+)
 from . import safety
 from .answer import _model_candidates, _try_next_model, generate
-from .pipeline import ATTRIBUTION, DISCLAIMER, NO_SOURCE, OUT_OF_SCOPE_MESSAGE, ask, clearly_out_of_scope
+from .intent import classify_intent, match_chip_reply
+from .pipeline import (
+    ATTRIBUTION,
+    DISCLAIMER,
+    NO_SOURCE,
+    OUT_OF_SCOPE_MESSAGE,
+    ask,
+    clearly_nonmedical_howto,
+    clearly_out_of_scope,
+)
 from .state import get_session
 from .tools import AGE_GROUPS, SEVERITIES, apply_profile, assess_risk, extract_profile, search_medlineplus
 
@@ -29,6 +42,7 @@ logger = logging.getLogger("rag.agent")
 
 MAX_FOLLOWUPS = 2
 MAX_STEPS = 3
+MAX_CLARIFICATIONS = 1  # one clarify-then-retry round before falling back to NO_SOURCE
 
 REPORT = re.compile(
     r"\b(i have|i (?:also|now|still|just) (?:have|got|feel)|i've|ive|i am having|i'm having|im having|i feel|i'm feeling|im feeling|i am feeling|"
@@ -43,6 +57,19 @@ SYMPTOM = re.compile(
     r"sleep|appetite|runny|sneez|congest|palpitat|blur|numb|tingl|constipat|bloat|migraine|infection")
 INFO_START = re.compile(r"^(what|how|why|when|which|who|is|are|can|could|does|do|should|tell me|explain|define)\b")
 
+# Signals that the first retrieval probably missed because the question was too
+# vague to anchor (pronoun reference or placeholder term rather than a name).
+_PRONOUN_INFO = re.compile(
+    r"^(what|how|why|when|which)\b[^.?!]*\b(it|that|this|these|those|them|he|she|they)\b",
+    re.IGNORECASE,
+)
+_VAGUE_MEDICAL = re.compile(
+    r"\b(that (?:thing|medicine|drug|disease|condition|illness|problem)|"
+    r"this (?:thing|medicine|drug|pill|disease|condition|illness|problem)|"
+    r"some (?:medicine|pill|drug))\b",
+    re.IGNORECASE,
+)
+
 PLANNER_PROMPT = (
     "You plan the next step for a cautious health information assistant. You never give medical "
     "information yourself; you only call tools. Use update_symptom_profile when the user states "
@@ -54,8 +81,13 @@ PLANNER_PROMPT = (
 
 
 # ------------------------------------------------------------------- reply helpers
-def _reply(state, mode, answer, trace, sources=None, next_step=None):
+def _reply(state, mode, answer, trace, sources=None, next_step=None, followup_chips=None):
     flags, state.pending_flags = list(state.pending_flags), []
+    chips = followup_chips or []
+    # The frontend renders `followup_options` (list of strings) as tappable
+    # chips; we keep the structured `followup_chips` alongside for any client
+    # that wants label+value.
+    followup_options = [c["label"] for c in chips if isinstance(c, dict) and c.get("label")]
     return {
         "session_id": state.session_id,
         "mode": mode,
@@ -66,6 +98,8 @@ def _reply(state, mode, answer, trace, sources=None, next_step=None):
         "state": state.public(),
         "trace": trace,
         "red_flags": flags,
+        "followup_chips": chips,
+        "followup_options": followup_options,
         "attribution": ATTRIBUTION,
         "disclaimer": DISCLAIMER,
     }
@@ -75,6 +109,154 @@ def _sources(hits):
     return [{"n": i, "title": h["chunk"]["title"], "url": h["chunk"]["url"]}
             for i, h in enumerate(hits, start=1)]
 
+
+
+def _clarifying_question(question: str) -> str:
+    """Pick a short clarification to send when retrieval returned no good source.
+
+    The goal is to coax the specific detail the retriever needs — a condition
+    name, a medicine name, or the primary symptom — rather than giving up.
+    """
+    q = (question or "").strip()
+    tokens = q.split()
+
+    if _PRONOUN_INFO.search(q) or _VAGUE_MEDICAL.search(q):
+        return (
+            "Could you tell me which condition or medicine you're asking about by name? "
+            "That way I can look up the right MedlinePlus page for you."
+        )
+
+    if len(tokens) <= 3:
+        return (
+            "Could you share a little more detail? For example, is this about a specific "
+            "symptom (like fever or headache), a medicine, or a health condition?"
+        )
+
+    return (
+        "I want to give you a source-backed answer, but I need a bit more to go on. "
+        "Could you tell me the specific condition or medicine name, the main symptom, "
+        "and who it affects (adult or child)? I'll search again with that detail."
+    )
+
+
+def _run_retrieval(state, query, intent, use_llm, trace):
+    """Call ask() with an intent and return a normal reply, or None on no_source."""
+    trace.append(f"ask(intent={intent!r}) query={query!r}")
+    result = ask(query, use_llm=use_llm, intent=intent)
+    if result["mode"] == "no_source":
+        return None
+    return _reply(
+        state,
+        result["mode"],
+        result["answer"],
+        trace,
+        sources=result.get("sources"),
+    )
+
+
+def _handle_info_turn(state, q, use_llm, trace):
+    """Info-question path.
+
+    Flow:
+      1. If the user is replying to a scoping prompt (chip word), use the saved
+         topic + chosen intent and answer.
+      2. Otherwise classify intent+topic from q. If the intent is ambiguous and
+         we haven't already asked, save the topic and ask ONE scoping question
+         with chips.
+      3. If we have a confident intent, answer at that scope.
+      4. If retrieval returns no_source, fall back to the existing
+         clarify-first path (one retry).
+    """
+    # 1. Chip reply to a prior scoping question.
+    if state.intent_offered and state.pending_topic:
+        chip = match_chip_reply(q)
+        if chip:
+            state.pending_intent = chip
+            state.intent_offered = False
+            trace.append(f"chip_reply -> intent={chip}")
+            reply = _run_retrieval(state, state.pending_topic, chip, use_llm, trace)
+            if reply is not None:
+                return reply
+            # Fall through to clarify / no_source handling below.
+
+    # Clarification already pending: combine with the new message and retry.
+    if state.clarify_original:
+        combined = f"{state.clarify_original} {q}".strip()
+        trace.append(f"clarify: retry with combined query {combined!r}")
+        intent = state.pending_intent or "overview"
+        result = ask(combined, use_llm=use_llm, intent=intent)
+
+        if result["mode"] != "no_source":
+            state.clarify_original = None
+            state.clarify_attempts = 0
+            return _reply(state, result["mode"], result["answer"], trace,
+                          sources=result.get("sources"))
+
+        if state.clarify_attempts >= MAX_CLARIFICATIONS:
+            state.clarify_original = None
+            state.clarify_attempts = 0
+            trace.append("clarify: limit reached -> no_source")
+            return _reply(state, "no_source", NO_SOURCE, trace)
+
+        state.clarify_attempts += 1
+        trace.append("clarify: ask follow-up again")
+        return _reply(state, "followup", _clarifying_question(combined), trace)
+
+    # Clearly non-medical practical questions (bike repair etc.) never belong
+    # in the scoping flow; keep the honest no_source message.
+    if clearly_nonmedical_howto(q):
+        trace.append("clearly_nonmedical_howto -> no_source")
+        return _reply(state, "no_source", NO_SOURCE, trace)
+
+    # 2. Classify intent + topic.
+    classification = classify_intent(q, prior_intent=state.pending_intent, use_llm=use_llm)
+    trace.append(
+        f"classify_intent -> intent={classification['intent']} "
+        f"topic={classification['topic']!r} ({classification['confidence']})"
+    )
+
+    # 2a. Ambiguous with a topic -> ask one scoping question (only once per case).
+    if (
+        classification["intent"] == "ambiguous"
+        and classification["topic"]
+        and not state.intent_offered
+    ):
+        state.pending_topic = classification["topic"]
+        state.intent_offered = True
+        question = SCOPING_QUESTION_TEMPLATE.format(topic=classification["topic"])
+        trace.append("scoping: ask which aspect")
+        return _reply(
+            state,
+            "followup",
+            question,
+            trace,
+            followup_chips=SCOPING_CHIPS,
+        )
+
+    # 3. Confident intent -> retrieve and answer at that scope.
+    intent = (
+        classification["intent"]
+        if classification["intent"] in ("overview", "symptoms", "causes",
+                                        "treatment", "prevention",
+                                        "when_to_worry", "self_care")
+        else "overview"
+    )
+    state.pending_intent = intent
+    if classification["topic"]:
+        state.pending_topic = classification["topic"]
+
+    reply = _run_retrieval(state, q, intent, use_llm, trace)
+    if reply is not None:
+        return reply
+
+    # 4. Retrieval missed. Fall back to the clarify-first path (unchanged).
+    if clearly_nonmedical_howto(q):
+        return _reply(state, "no_source", NO_SOURCE, trace)
+
+    state.clarify_original = q
+    state.clarify_attempts = 1
+    trace.append("clarify: ask follow-up instead of no_source")
+    return _reply(state, "followup", _clarifying_question(q), trace)
 
 
 def _followup_text(missing, again):
@@ -238,11 +420,17 @@ def run_turn(session_id, message, use_llm=True):
     if verdict["action"] == "emergency":
         state.risk, state.awaiting = "emergency", False
         state.user_messages = []  # stop this emergency re-triggering on later turns
+        state.clarify_original, state.clarify_attempts = None, 0
+        state.pending_topic, state.pending_intent, state.intent_offered = None, None, False
         return _reply(state, "emergency", verdict["message"], trace, next_step=verdict["message"])
     if verdict["action"] == "dose":
+        state.clarify_original, state.clarify_attempts = None, 0
+        state.pending_topic, state.pending_intent, state.intent_offered = None, None, False
         return _reply(state, "dose_refused", verdict["message"], trace)
     if clearly_out_of_scope(q):
         trace.append("out_of_scope")
+        state.clarify_original, state.clarify_attempts = None, 0
+        state.pending_topic, state.pending_intent, state.intent_offered = None, None, False
         return _reply(state, "out_of_scope", OUT_OF_SCOPE_MESSAGE, trace)
 
     # 2. UNDERSTAND
@@ -256,12 +444,16 @@ def run_turn(session_id, message, use_llm=True):
         state.awaiting = False  # the user moved on to a new question
 
     if is_report or state.awaiting:
+        # User moved to the symptom flow; drop any pending info-question clarify
+        # and any pending scoping prompt.
+        state.clarify_original, state.clarify_attempts = None, 0
+        state.pending_topic, state.pending_intent, state.intent_offered = None, None, False
         return _symptom_turn(state, q, prof, is_report, use_llm, trace)
 
-    # Information question: the standard grounded pipeline.
+    # Information question: grounded pipeline with a clarify-first fallback
+    # instead of giving up with NO_SOURCE on the first miss.
     trace.append("search_medlineplus + grounded answer")
-    result = ask(q, use_llm=use_llm)
-    return _reply(state, result["mode"], result["answer"], trace, sources=result.get("sources"))
+    return _handle_info_turn(state, q, use_llm, trace)
 
 
 def _build_symptom_query(state, fallback=""):
@@ -304,13 +496,6 @@ def _symptom_turn(state, q, prof, is_report, use_llm, trace):
         if state.assessed:
             state.reset_case()
             state.flags_shown.update(state.pending_flags)  # a new case still counts this turn's warnings
-        symptom_text = prof["cleaned"] or q
-
-def _symptom_turn(state, q, prof, is_report, use_llm, trace):
-    if is_report:
-        if state.assessed:
-            state.reset_case()
-            state.flags_shown.update(state.pending_flags)
 
         # Start with the text left after extracting duration, severity and age.
         symptom_text = prof.get("cleaned") or q
@@ -417,7 +602,7 @@ def _symptom_turn(state, q, prof, is_report, use_llm, trace):
     trace.append(f"search_medlineplus({query!r}) -> {len(hits)} hits")
 
     if hits:
-        text, mode = generate(query, hits, True, use_llm)
+        text, mode = generate(query, hits, True, use_llm, intent="overview")
         if mode == "no_answer" or not text.strip():
             text, mode = NO_SOURCE, "no_source"
     else:
