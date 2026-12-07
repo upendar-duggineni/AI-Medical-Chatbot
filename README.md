@@ -2,6 +2,8 @@
 
 A hybrid RAG-based medical question-answering system that grounds every answer in trusted MedlinePlus sources, runs deterministic safety rules before any model call, and presents a clean conversational UI with risk badges and cited sources.
 
+🚀 **Live Demo:** [AI Medical Chatbot](https://ai-medical-chatbot-ojwx.vercel.app)
+
 > General health information only. Not medical advice or a diagnosis.
 
 ---
