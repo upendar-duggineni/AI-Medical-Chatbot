@@ -22,10 +22,10 @@ const WELCOME = {
 };
 
 const EXAMPLES = [
-  { icon: "🤕", text: "I have a headache", hint: "Common causes & self-care" },
-  { icon: "🌬️", text: "What are the symptoms of asthma?", hint: "MedlinePlus overview" },
-  { icon: "🤧", text: "How do I treat a cold at home?", hint: "Self-care & when to see a doctor" },
-  { icon: "🌡️", text: "My baby has a fever", hint: "When to call a doctor" },
+  { icon: "🩸", text: "What are the symptoms of diabetes?", hint: "Scoped MedlinePlus answer" },
+  { icon: "❤️", text: "How is high blood pressure treated?", hint: "Treatment overview" },
+  { icon: "🦟", text: "How can I prevent dengue?", hint: "Prevention tips" },
+  { icon: "😷", text: "I have a sore throat", hint: "Guided symptom check" },
 ];
 
 function mapServerMessage(m) {
