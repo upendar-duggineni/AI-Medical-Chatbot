@@ -133,11 +133,8 @@ Style rules:
   a doctor" paragraph; the app already shows these. Mention seeing a clinician
   only when a source says when to.
 - Do not claim to be a doctor.
-
-Closer:
-- If other aspects would help the user, end with EXACTLY one line, nothing after
-  it: "Want more on {other_aspects_csv}? Just ask."
-- Omit the closer entirely if there are no other aspects to offer.
+- Do NOT add a "Want more on ..." closer line; the UI already surfaces
+  related aspects as tappable chips.
 """
 )
 

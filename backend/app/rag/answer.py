@@ -6,7 +6,7 @@ import os
 import re
 from collections import OrderedDict
 
-from ..core.system_prompt import INTENT_BUDGETS, INTENT_ORDER, build_rag_prompt
+from ..core.system_prompt import INTENT_BUDGETS, build_rag_prompt
 
 logger = logging.getLogger("rag.answer")
 
@@ -35,12 +35,6 @@ def _enforce_length_budget(text: str, intent: str) -> str:
     else:
         trimmed = cut.rstrip(" ,;:") + "…"
 
-    # If the model didn't emit the closer, append a minimal one.
-    if "Want more on" not in trimmed:
-        others = [i for i in INTENT_ORDER if i != intent][:3]
-        if others:
-            csv = ", ".join(i.replace("_", " ").title() for i in others)
-            trimmed += f"\n\nWant more on {csv}? Just ask."
     return trimmed
 
 _FALLBACK_INTRO = {
@@ -335,6 +329,30 @@ def generate(question, hits, personal=False, use_llm=True, intent="overview"):
             if candidate and candidate.strip():
                 answer_text = _enforce_length_budget(_tidy(candidate), intent)
                 break
+
+            # Empty .text means Gemini responded but produced no usable text
+            # (safety block, reasoning-only, or MAX_TOKENS with zero output).
+            # Surface the real reason so operators can tell transient from
+            # filtered, instead of silently falling through to extractive.
+            try:
+                finish = getattr(
+                    (getattr(response, "candidates", None) or [None])[0],
+                    "finish_reason",
+                    None,
+                )
+                feedback = getattr(response, "prompt_feedback", None)
+                logger.warning(
+                    "Gemini model %s returned empty text (finish_reason=%s, "
+                    "prompt_feedback=%s); using extractive fallback",
+                    model_name,
+                    finish,
+                    feedback,
+                )
+            except Exception:
+                logger.warning(
+                    "Gemini model %s returned empty text; using extractive fallback",
+                    model_name,
+                )
 
         except Exception as exc:
             logger.warning(

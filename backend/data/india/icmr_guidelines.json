@@ -1,0 +1,163 @@
+{
+  "source": "Indian Council of Medical Research (ICMR)",
+  "homepage": "https://www.icmr.gov.in/",
+  "license": "Government of India open data",
+  "accessed": "2026-12-08",
+  "note": "Curated summaries of ICMR / NCDIR / NIE guidance using established public-domain facts. Use the icmr_url for the full document.",
+  "guidelines": [
+    {
+      "id": "icmr-diabetes-india",
+      "name": "ICMR guidelines for management of type 2 diabetes in Indian adults",
+      "aliases": ["diabetes guideline india", "icmr diabetes", "indiab", "indian diabetes guidelines"],
+      "summary": "ICMR-INDIAB is the largest Indian diabetes epidemiology study. India-specific BMI cutoffs apply because South Asians develop metabolic disease at lower body weight.",
+      "key_facts": [
+        "ICMR-INDIAB estimates ~10% T2DM prevalence in adults, with another ~15% prediabetic.",
+        "South Asian BMI cutoffs: overweight >= 23 kg/m2, obesity >= 25 kg/m2, central obesity if waist >= 90 cm (men) / >= 80 cm (women).",
+        "First-line therapy: lifestyle plus metformin unless contraindicated.",
+        "Typical HbA1c target < 7%; individualise in elderly, frail, or long-standing disease.",
+        "Screen for complications annually: dilated fundus exam, urine albumin-to-creatinine ratio, eGFR, foot exam, ECG/lipid panel."
+      ],
+      "icmr_url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-policy/Guidelines_for_Management_of_Type_2_Diabetes_2018.pdf",
+      "tags": ["chronic", "metabolic", "guideline"]
+    },
+    {
+      "id": "icmr-hypertension",
+      "name": "National guidelines for hypertension management (NPCDCS)",
+      "aliases": ["hypertension guideline india", "bp management guideline", "npcdcs"],
+      "summary": "The National Programme for Prevention and Control of Non-Communicable Diseases runs standardised hypertension care through Health and Wellness Centres, with free medicines.",
+      "key_facts": [
+        "Diagnose hypertension at office BP >= 140/90 mmHg on two separate visits.",
+        "Preferred first-line agents: ACE inhibitor/ARB, calcium channel blocker, or thiazide-like diuretic; combine agents early for BP > 20/10 above target.",
+        "India Hypertension Control Initiative (IHCI) uses simple drug- and dose-specific protocols with monthly refill.",
+        "Target BP < 140/90 mmHg; < 130/80 mmHg for people with diabetes, CKD, or established CVD.",
+        "Counsel on salt reduction (< 5 g/day), tobacco cessation, DASH-style diet, and 150 minutes/week of moderate exercise."
+      ],
+      "icmr_url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-policy/Standard_Treatment_Guidelines_Hypertension.pdf",
+      "tags": ["chronic", "cardiovascular", "guideline"]
+    },
+    {
+      "id": "icmr-amr-antibiotic",
+      "name": "ICMR antibiotic stewardship + Treatment Guidelines for Antimicrobial Use",
+      "aliases": ["antibiotic use", "amr", "antimicrobial resistance", "abx guideline"],
+      "summary": "ICMR's Antimicrobial Resistance Surveillance Network (AMRSN) publishes empirical treatment guidelines to counter rising resistance in India.",
+      "key_facts": [
+        "Resistance to fluoroquinolones in Salmonella Typhi and E. coli is now widespread; avoid as empirical first-line in enteric fever and UTI.",
+        "Carbapenem-resistant Enterobacteriaceae are an emerging threat; restrict carbapenems and send cultures before starting them.",
+        "Procalcitonin and clinical scores (qSOFA, NEWS2) can help limit unnecessary antibiotic days.",
+        "The National Centre for Disease Control publishes revised empirical regimens; follow local hospital antibiograms when available.",
+        "Patient counselling: antibiotics do not treat viral infections such as the common cold, flu, or most sore throats."
+      ],
+      "icmr_url": "https://www.icmr.gov.in/sites/default/files/guidelines/Treatment_Guidelines_For_Antimicrobial_Use_in_Common_Syndromes.pdf",
+      "tags": ["guideline", "infectious-disease", "stewardship"]
+    },
+    {
+      "id": "ntep-tb",
+      "name": "National Tuberculosis Elimination Programme (NTEP) - standards of care",
+      "aliases": ["ntep", "tb programme", "rntcp", "india tb"],
+      "summary": "NTEP (formerly RNTCP) is India's free TB diagnosis and treatment programme, aligned with the Standards for TB Care in India.",
+      "key_facts": [
+        "Presumptive TB in any adult with cough >= 2 weeks (or any duration in high-risk groups: PLHIV, diabetes, undernutrition).",
+        "First-line diagnostic: Xpert MTB/RIF or Truenat (upfront molecular test); microscopy as adjunct.",
+        "Standard adult regimen: 2 HRZE + 4 HR (6 months) using daily FDC under DOT.",
+        "Nikshay Poshan Yojana provides INR 500/month nutritional support during treatment.",
+        "Contact tracing of all household contacts; TPT (3HP/6H) for children under 5 and PLHIV.",
+        "Notify all TB cases on Nikshay portal (mandatory for public and private providers)."
+      ],
+      "icmr_url": "https://www.icmr.gov.in/sites/default/files/guidelines/Standards_for_TB_Care_in_India.pdf",
+      "tags": ["communicable", "guideline", "notifiable"]
+    },
+    {
+      "id": "rabies-prophylaxis",
+      "name": "National Rabies Control Programme - post-exposure prophylaxis",
+      "aliases": ["rabies prophylaxis", "pep", "anti-rabies"],
+      "summary": "NCDC's National Rabies Control Programme specifies categorisation of bites and the PEP regimens used at Anti-Rabies Clinics.",
+      "key_facts": [
+        "Wound care first: wash for 15 minutes with soap and running water, then apply povidone-iodine or alcohol.",
+        "Category I (licks on intact skin): no PEP.",
+        "Category II (nibbles, minor scratches without bleeding): anti-rabies vaccine only.",
+        "Category III (transdermal bite, bleeding scratches, mucous membrane exposure, bat contact): anti-rabies vaccine + rabies immunoglobulin (equine RIG or human RIG) infiltrated into and around the wound.",
+        "Intramuscular Essen regimen: 1 dose on days 0, 3, 7, 14, 28. Intradermal Updated Thai Red Cross regimen is used at AVCs.",
+        "No wound should be sutured immediately; delay closure after RIG infiltration."
+      ],
+      "icmr_url": "https://ncdc.mohfw.gov.in/wp-content/uploads/2024/02/National-Guidelines-on-Rabies-Prophylaxis-2015-1.pdf",
+      "tags": ["communicable", "emergency", "guideline"]
+    },
+    {
+      "id": "snake-envenomation-protocol",
+      "name": "National snakebite management protocol",
+      "aliases": ["snakebite protocol", "asv protocol", "india snake bite"],
+      "summary": "ICMR / MoHFW standardised protocol for managing snakebite envenomation with polyvalent antisnake venom (ASV) effective against the Big Four.",
+      "key_facts": [
+        "First aid: do not cut, suck, apply tourniquet, or ice. Immobilise the limb, remove tight items, reassure, transport to hospital.",
+        "20-minute whole blood clotting test (20WBCT) is the bedside test for hematotoxic envenoming (vipers).",
+        "Signs of neurotoxic envenoming: ptosis, broken-neck sign, dysphagia, respiratory weakness (cobra, krait).",
+        "Initial ASV dose: usually 8-10 vials IV over 1 hour for signs of envenoming; repeat as per response.",
+        "Neostigmine + atropine can reverse post-synaptic neurotoxicity (cobra) but not pre-synaptic (krait).",
+        "Admit all patients with suspected neurotoxic bites for at least 24 hours of observation."
+      ],
+      "icmr_url": "https://ncdc.mohfw.gov.in/wp-content/uploads/2024/02/National-Snakebite-Management-Protocol.pdf",
+      "tags": ["emergency", "rural", "guideline"]
+    },
+    {
+      "id": "maternal-iron-anaemia",
+      "name": "Anaemia Mukt Bharat - 6x6x6 strategy",
+      "aliases": ["anaemia mukt bharat", "anemia india", "ifa supplementation"],
+      "summary": "National strategy to reduce anaemia across 6 target groups, through 6 interventions, by 6 institutional mechanisms.",
+      "key_facts": [
+        "Target groups: children 6-59 months, children 5-9 years, adolescents, pregnant women, lactating women, women of reproductive age.",
+        "Weekly iron-folic acid (WIFS) for adolescents; daily IFA in pregnancy and lactation (60 mg elemental iron + 500 mcg folic acid).",
+        "Albendazole every 6 months for deworming in endemic areas.",
+        "Use of digital methods (Hb estimation with Digital Haemoglobinometer) at Health and Wellness Centres.",
+        "Delayed cord clamping (1-3 minutes) and iron-fortified complementary feeds at 6 months improve infant iron stores."
+      ],
+      "icmr_url": "https://anemiamuktbharat.info/",
+      "tags": ["nutritional", "women-child-health", "guideline"]
+    },
+    {
+      "id": "mental-health-care-act",
+      "name": "Mental Healthcare Act 2017 and standard of care",
+      "aliases": ["mental health india", "mhca", "mental healthcare act"],
+      "summary": "The Mental Healthcare Act 2017 establishes a rights-based framework for mental health care in India; the DMHP provides district-level services.",
+      "key_facts": [
+        "Right to access mental healthcare, free treatment for those below the poverty line.",
+        "Advance directive and nominated representative allow users to state care preferences.",
+        "Attempt to suicide is decriminalised; presumed to be due to severe stress and the state is obligated to provide care and support.",
+        "Section 115 bars suicide prosecution; mandates rehabilitation.",
+        "Tele-MANAS (14416) is the national 24/7 tele-mental-health helpline available in multiple Indian languages.",
+        "The District Mental Health Programme (DMHP) is being rolled out in more districts under NMHP."
+      ],
+      "icmr_url": "https://www.indiacode.nic.in/handle/123456789/2249",
+      "tags": ["mental-health", "policy", "guideline"]
+    },
+    {
+      "id": "cancer-screening-india",
+      "name": "Population-based screening for common cancers (NPCDCS)",
+      "aliases": ["cancer screening india", "oral cancer screening", "cervical cancer screening"],
+      "summary": "NPCDCS recommends opportunistic screening of adults 30 years and older at Health and Wellness Centres for three cancers common in India.",
+      "key_facts": [
+        "Oral cancer: visual examination of the oral cavity (OVE) every 5 years.",
+        "Breast cancer: clinical breast examination every 5 years (women 30-65).",
+        "Cervical cancer: visual inspection with acetic acid (VIA) every 5 years (women 30-65); HPV DNA when available.",
+        "Tobacco cessation counselling is integrated with oral cancer screening.",
+        "Suspicious findings are referred to a district-level cancer care centre for biopsy/colposcopy."
+      ],
+      "icmr_url": "https://main.mohfw.gov.in/sites/default/files/Operational_Framework_Management_of_Common_Cancers.pdf",
+      "tags": ["chronic", "screening", "guideline"]
+    },
+    {
+      "id": "icmr-dietary-guidelines",
+      "name": "ICMR-NIN Dietary Guidelines for Indians 2024",
+      "aliases": ["icmr diet guideline", "nin diet", "indian dietary guidelines"],
+      "summary": "The National Institute of Nutrition's dietary guidelines (2024 revision) provide the evidence-based reference for healthy eating in India.",
+      "key_facts": [
+        "Use less than 5 g/day of salt and limit added sugars to < 5% of daily energy.",
+        "Keep total fat at 20-30% of energy; replace saturated fats with PUFA-rich oils (mustard, groundnut, sesame).",
+        "Half the plate should be vegetables and fruit; add legumes and millets for protein and fibre.",
+        "Avoid ultra-processed foods high in salt, sugar, or trans fats.",
+        "Protein intake 0.8-1.0 g/kg/day for adults; higher in growth, pregnancy, lactation, and older adults with sarcopenia."
+      ],
+      "icmr_url": "https://www.nin.res.in/dietaryguidelines/pdfjs/locale/DGI07052024P.pdf",
+      "tags": ["nutrition", "guideline", "prevention"]
+    }
+  ]
+}

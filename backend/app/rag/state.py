@@ -11,13 +11,27 @@ from dataclasses import dataclass, field
 
 SESSION_TTL = 2 * 60 * 60
 MAX_SESSIONS = 500
+MAX_TURNS = 8  # rolling conversation window kept for the graph's context
 _ID = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
+
+
+def append_turn(state, role: str, content: str) -> None:
+    """Append a message to the rolling transcript and trim to MAX_TURNS."""
+    if not content:
+        return
+    role = "assistant" if role == "assistant" else "user"
+    state.recent_turns.append({"role": role, "content": str(content)[:1500]})
+    if len(state.recent_turns) > MAX_TURNS:
+        del state.recent_turns[: len(state.recent_turns) - MAX_TURNS]
 
 
 @dataclass
 class SessionState:
     session_id: str
     user_messages: list = field(default_factory=list)  # last few user messages
+    # Rolling transcript for conversation context in the LangGraph pipeline.
+    # Each entry: {"role": "user"|"assistant", "content": str}. Capped at MAX_TURNS.
+    recent_turns: list = field(default_factory=list)
     symptoms: list = field(default_factory=list)       # the user's own symptom descriptions
     duration: str | None = None
     duration_days: int | None = None

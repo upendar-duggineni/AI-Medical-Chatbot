@@ -31,11 +31,12 @@ from .pipeline import (
     DISCLAIMER,
     NO_SOURCE,
     OUT_OF_SCOPE_MESSAGE,
+    _web_search_answer,
     ask,
     clearly_nonmedical_howto,
     clearly_out_of_scope,
 )
-from .state import get_session
+from .state import append_turn, get_session
 from .tools import AGE_GROUPS, SEVERITIES, apply_profile, assess_risk, extract_profile, search_medlineplus
 
 logger = logging.getLogger("rag.agent")
@@ -88,6 +89,13 @@ def _reply(state, mode, answer, trace, sources=None, next_step=None, followup_ch
     # chips; we keep the structured `followup_chips` alongside for any client
     # that wants label+value.
     followup_options = [c["label"] for c in chips if isinstance(c, dict) and c.get("label")]
+
+    # Phase 11: persist assistant turn in the rolling transcript so follow-up
+    # questions on later turns have context. Skip pure safety / scope refusals;
+    # they are not conversation content worth echoing back to the LLM.
+    if mode not in {"emergency", "dose_refused", "out_of_scope", "no_source"} and answer:
+        append_turn(state, "assistant", answer)
+
     return {
         "session_id": state.session_id,
         "mode": mode,
@@ -383,6 +391,39 @@ def _llm_enabled(use_llm):
     return use_llm and os.getenv("AGENT_POLICY", "rules").lower() == "llm" and bool(os.getenv("GEMINI_API_KEY"))
 
 
+def _graph_enabled() -> bool:
+    """Phase 11: use the LangGraph orchestrator unless explicitly disabled."""
+    choice = os.getenv("AGENT_ORCHESTRATOR", "graph").strip().lower()
+    if choice != "graph":
+        return False
+    try:
+        from .graph import is_available
+    except Exception:
+        return False
+    return is_available()
+
+
+def _reply_from_graph(state, graph_result: dict, trace: list) -> dict:
+    """Shape a graph.run_graph() reply into the standard _reply() dict."""
+    mode = graph_result.get("mode", "no_source")
+    # Merge the graph's trace onto the caller's trace list.
+    trace.extend(graph_result.get("trace") or [])
+    # Keep the symptom-flow risk if one was already assigned this turn.
+    out = _reply(
+        state,
+        mode,
+        graph_result.get("answer", NO_SOURCE),
+        trace,
+        sources=graph_result.get("sources") or [],
+        next_step=graph_result.get("next_step"),
+    )
+    # Orchestrator extras (new in Phase 11).
+    out["tools_tried"] = graph_result.get("tools_tried") or []
+    out["reference_source"] = graph_result.get("reference_source")
+    out["orchestrator"] = graph_result.get("orchestrator", "graph")
+    return out
+
+
 # -------------------------------------------------------------------- the agent
 def run_turn(session_id, message, use_llm=True):
     """Handle one user message and return the reply dict."""
@@ -391,6 +432,9 @@ def run_turn(session_id, message, use_llm=True):
     trace = []
     if not q:
         return _reply(state, "no_source", "Please type a health question or describe your symptoms.", trace)
+
+    # Phase 11: record the user turn once, shared by graph + legacy paths.
+    append_turn(state, "user", q)
 
     lowered = safety._normalize(q)
     # A pure information question ("What are the signs of a stroke?") is not a symptom report. Keeping
@@ -450,8 +494,18 @@ def run_turn(session_id, message, use_llm=True):
         state.pending_topic, state.pending_intent, state.intent_offered = None, None, False
         return _symptom_turn(state, q, prof, is_report, use_llm, trace)
 
-    # Information question: grounded pipeline with a clarify-first fallback
-    # instead of giving up with NO_SOURCE on the first miss.
+    # Information question: Phase 11 LangGraph pipeline when available.
+    if _graph_enabled():
+        trace.append("orchestrator=graph")
+        from .graph import run_graph
+        try:
+            graph_result = run_graph(state.session_id, q, use_llm=use_llm)
+            return _reply_from_graph(state, graph_result, trace)
+        except Exception:
+            logger.exception("LangGraph turn failed; falling back to legacy loop")
+            trace.append("graph: fell back to legacy loop")
+
+    # Legacy clarify-first info path (also the fallback when the graph fails).
     trace.append("search_medlineplus + grounded answer")
     return _handle_info_turn(state, q, use_llm, trace)
 
@@ -601,6 +655,7 @@ def _symptom_turn(state, q, prof, is_report, use_llm, trace):
     hits = search_medlineplus(query)
     trace.append(f"search_medlineplus({query!r}) -> {len(hits)} hits")
 
+    web_sources: list[dict] = []
     if hits:
         text, mode = generate(query, hits, True, use_llm, intent="overview")
         if mode == "no_answer" or not text.strip():
@@ -608,15 +663,36 @@ def _symptom_turn(state, q, prof, is_report, use_llm, trace):
     else:
         text, mode = NO_SOURCE, "no_source"
 
+    # Try the agentic web-search fallback before emitting NO_SOURCE on a
+    # symptom-flow miss. Keeps the "every question gets grounded" guarantee.
+    if mode == "no_source":
+        fallback = _web_search_answer(
+            query,
+            intent="overview",
+            personal=True,
+            use_llm=use_llm,
+        )
+        if fallback is not None:
+            text, web_sources = fallback
+            mode = "web_search"
+            trace.append("web_search fallback -> grounded")
+
     answer = text.strip() + "\n\nSuggested next step: " + risk["next_step"]
     if risk["reasons"]:
         answer += "\nWhy: " + "; ".join(risk["reasons"]) + "."
+
+    if mode == "web_search":
+        sources = web_sources
+    elif mode != "no_source":
+        sources = _sources(hits)
+    else:
+        sources = []
 
     return _reply(
         state,
         mode,
         answer,
         trace,
-        sources=_sources(hits) if mode != "no_source" else [],
+        sources=sources,
         next_step=risk["next_step"],
     )

@@ -146,6 +146,10 @@ async def agent_chat(
         "fda_recalls": recalls_side,
         "india_banned": india_banned_warnings,
         "india_emergency": india_emergency_side,
+        # Phase 11: orchestrator + tool-selection breadcrumbs.
+        "tools_tried": result.get("tools_tried", []),
+        "reference_source": result.get("reference_source"),
+        "orchestrator": result.get("orchestrator"),
     }
     await msg_repo.add(
         conversation_id=conversation_id,

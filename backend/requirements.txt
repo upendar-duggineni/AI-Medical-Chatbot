@@ -16,3 +16,9 @@ bcrypt==4.0.1
 
 # Phase 3: Pinecone vector store
 pinecone>=5.0
+
+# Phase 10: web search fallback (keyless provider)
+duckduckgo-search>=6.0
+
+# Phase 11: LangGraph orchestration
+langgraph>=0.2

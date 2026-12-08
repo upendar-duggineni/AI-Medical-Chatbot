@@ -23,7 +23,7 @@ const WELCOME = {
 
 const EXAMPLES = [
   { icon: "🩸", text: "What are the symptoms of diabetes?", hint: "Scoped MedlinePlus answer" },
-  { icon: "❤️", text: "How is high blood pressure treated?", hint: "Treatment overview" },
+  { icon: "❤️", text: "How to prevent high blood pressure?", hint: "Prevention overview" },
   { icon: "🦟", text: "How can I prevent dengue?", hint: "Prevention tips" },
   { icon: "😷", text: "I have a sore throat", hint: "Guided symptom check" },
 ];

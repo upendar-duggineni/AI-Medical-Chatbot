@@ -1,0 +1,278 @@
+{
+  "source": "National Health Portal, India (Ministry of Health and Family Welfare)",
+  "homepage": "https://www.nhp.gov.in/",
+  "license": "Government of India open data",
+  "accessed": "2026-12-08",
+  "note": "Curated condition summaries using universally established medical facts. The nhp_url points to the authoritative Government of India page for the full write-up.",
+  "conditions": [
+    {
+      "id": "dengue",
+      "name": "Dengue fever",
+      "aliases": ["dengue", "dengue fever", "break-bone fever", "dhf"],
+      "summary": "Mosquito-borne viral illness caused by dengue virus (DENV 1-4), transmitted by the Aedes aegypti mosquito. Incidence rises during and after the monsoon in India.",
+      "key_facts": [
+        "Classical symptoms: high fever (40 degrees C), severe headache, retro-orbital pain, body aches, rash.",
+        "Warning signs that need urgent care: persistent vomiting, severe abdominal pain, bleeding gums/nose, restlessness, rapid breathing.",
+        "No specific antiviral; care is supportive with oral/IV fluids and paracetamol. Aspirin and NSAIDs such as ibuprofen are avoided because they increase bleeding risk.",
+        "Prevention is vector control: cover water storage, empty stagnant water around the home, use repellents, and sleep under a mosquito net during daytime.",
+        "In India dengue is notifiable; cases are reported to the National Vector Borne Disease Control Programme."
+      ],
+      "nhp_url": "https://www.nhp.gov.in/disease/communicable-disease/dengue",
+      "tags": ["communicable", "vector-borne", "tropical"]
+    },
+    {
+      "id": "chikungunya",
+      "name": "Chikungunya",
+      "aliases": ["chikungunya", "chik fever"],
+      "summary": "Viral disease spread by Aedes mosquitoes with sudden high fever and often prolonged joint pain. Outbreaks occur across India after the monsoon.",
+      "key_facts": [
+        "Symptoms: abrupt fever, severe joint pain (often small joints of hands and feet), muscle pain, headache, rash.",
+        "Joint pain can persist for weeks to months even after the fever resolves.",
+        "Diagnosis is clinical, supported by RT-PCR in the first week or IgM serology from the second week.",
+        "Treatment is supportive: fluids, rest, and paracetamol for pain and fever.",
+        "Mosquito-bite prevention is the main control measure."
+      ],
+      "nhp_url": "https://www.nhp.gov.in/disease/communicable-disease/chikungunya",
+      "tags": ["communicable", "vector-borne"]
+    },
+    {
+      "id": "malaria",
+      "name": "Malaria",
+      "aliases": ["malaria", "plasmodium"],
+      "summary": "Parasitic infection spread by female Anopheles mosquitoes. In India Plasmodium falciparum and P. vivax cause most cases; P. falciparum carries the risk of severe disease.",
+      "key_facts": [
+        "Classic triad: cold stage, hot stage, sweating stage, often with cyclical fevers.",
+        "Severe malaria features: altered sensorium, jaundice, severe anemia, kidney injury, hypoglycaemia, respiratory distress.",
+        "Rapid diagnostic tests and microscopy confirm species before treatment.",
+        "Treatment follows the National Framework for Malaria Elimination: ACT (artemisinin combination therapy) for P. falciparum; chloroquine + primaquine for P. vivax (after G6PD check).",
+        "Prevention: insecticide-treated bed nets, indoor residual spraying, chemoprophylaxis for travellers to high-risk areas."
+      ],
+      "nhp_url": "https://www.nhp.gov.in/disease/communicable-disease/malaria",
+      "tags": ["communicable", "vector-borne", "tropical"]
+    },
+    {
+      "id": "tuberculosis",
+      "name": "Tuberculosis",
+      "aliases": ["tb", "tuberculosis", "pulmonary tb", "koch"],
+      "summary": "Infectious disease caused by Mycobacterium tuberculosis, most commonly affecting the lungs. India has among the highest TB burden globally; the National Tuberculosis Elimination Programme (NTEP) provides free diagnosis and treatment.",
+      "key_facts": [
+        "Symptoms of pulmonary TB: cough for 2 weeks or more, low-grade evening fever, night sweats, weight loss, hemoptysis.",
+        "Diagnosis: sputum smear microscopy, Xpert MTB/RIF (CBNAAT), chest X-ray.",
+        "Standard treatment is a 6-month regimen (HRZE in intensive phase, HR in continuation phase) under DOT.",
+        "Drug-resistant TB (MDR/XDR) needs longer, newer regimens coordinated through NTEP.",
+        "Contact tracing and preventive therapy for household contacts (especially children and PLHIV) are part of standard practice."
+      ],
+      "nhp_url": "https://www.nhp.gov.in/disease/communicable-disease/tuberculosis",
+      "tags": ["communicable", "chronic", "notifiable"]
+    },
+    {
+      "id": "typhoid",
+      "name": "Typhoid fever",
+      "aliases": ["typhoid", "enteric fever"],
+      "summary": "Bacterial infection by Salmonella Typhi spread through contaminated food and water. Common in India due to water-sanitation challenges.",
+      "key_facts": [
+        "Symptoms: step-ladder fever, headache, abdominal pain, constipation then diarrhoea, relative bradycardia, rose spots.",
+        "Complications: intestinal perforation, bleeding, encephalopathy.",
+        "Blood culture in the first week is the gold standard; Widal test has limited value.",
+        "Treatment: azithromycin or third-generation cephalosporins (ceftriaxone); fluoroquinolone resistance is now common in South Asia.",
+        "Prevention: safe drinking water, hand hygiene, and typhoid conjugate vaccine (TCV) is available."
+      ],
+      "nhp_url": "https://www.nhp.gov.in/disease/communicable-disease/typhoid",
+      "tags": ["communicable", "water-borne"]
+    },
+    {
+      "id": "hepatitis-a",
+      "name": "Hepatitis A",
+      "aliases": ["hepatitis a", "hep a", "jaundice"],
+      "summary": "Acute viral hepatitis spread by the faecal-oral route. Common in India in children and young adults; usually self-limiting.",
+      "key_facts": [
+        "Symptoms: fever, nausea, loss of appetite, dark urine, pale stools, jaundice.",
+        "Diagnosis: elevated ALT/AST and anti-HAV IgM antibody.",
+        "Care is supportive with rest, fluids, and nutritious food. Hospitalisation is needed for fulminant hepatic failure.",
+        "Prevention: safe drinking water, hand hygiene, and the HAV vaccine for high-risk groups."
+      ],
+      "nhp_url": "https://www.nhp.gov.in/disease/communicable-disease/hepatitis-a",
+      "tags": ["communicable", "water-borne", "liver"]
+    },
+    {
+      "id": "hepatitis-b",
+      "name": "Hepatitis B",
+      "aliases": ["hepatitis b", "hep b", "hbv"],
+      "summary": "Viral infection of the liver caused by HBV, spread by blood, sexual contact, and mother-to-child transmission. India has intermediate endemicity.",
+      "key_facts": [
+        "Can cause acute hepatitis as well as chronic infection leading to cirrhosis and hepatocellular carcinoma.",
+        "Screening: HBsAg; further workup: HBeAg, HBV DNA, liver function, fibrosis assessment.",
+        "Antivirals (tenofovir, entecavir) are used for chronic hepatitis B meeting treatment criteria.",
+        "HBV vaccine is part of the Universal Immunisation Programme (UIP) with birth dose + three further doses.",
+        "All pregnant women are screened; babies of HBsAg-positive mothers receive HBIG plus HBV vaccine at birth."
+      ],
+      "nhp_url": "https://www.nhp.gov.in/disease/communicable-disease/hepatitis-b",
+      "tags": ["communicable", "liver", "chronic"]
+    },
+    {
+      "id": "dehydration-ors",
+      "name": "Dehydration and diarrhoea (ORS)",
+      "aliases": ["dehydration", "diarrhoea", "diarrhea", "loose motions", "ors"],
+      "summary": "Fluid loss from diarrhoea remains a leading cause of childhood death in India. Oral rehydration solution (ORS) with zinc is the cornerstone of care.",
+      "key_facts": [
+        "Signs of dehydration in a child: sunken eyes, reduced urine output, dry mouth, lethargy, skin that tents on pinch.",
+        "Give low-osmolarity ORS after every loose stool: 50-100 ml for under 2 years; 100-200 ml for 2-10 years; as desired for older.",
+        "Zinc 20 mg daily for 14 days reduces severity and future episodes (10 mg under 6 months).",
+        "Red flags needing urgent care: unable to drink, blood in stool, high fever, repeated vomiting, no urine for 6-8 hours.",
+        "Prevention: safe water, handwashing, exclusive breastfeeding for the first 6 months, rotavirus vaccine."
+      ],
+      "nhp_url": "https://www.nhp.gov.in/healthlyliving/dehydration",
+      "tags": ["communicable", "paediatric", "common"]
+    },
+    {
+      "id": "snake-bite",
+      "name": "Snake bite",
+      "aliases": ["snake bite", "snakebite", "venomous bite"],
+      "summary": "Snake bite is a notifiable condition in India with large rural burden. Four species cause most envenoming: cobra, krait, Russell's viper, saw-scaled viper (the Big Four).",
+      "key_facts": [
+        "First aid: reassure the person, immobilise the bitten limb at heart level, remove tight items, transport urgently to hospital; do NOT cut/suck/tourniquet the wound.",
+        "Symptoms depend on species: neurotoxic (cobra/krait) causes ptosis, dysphagia, respiratory paralysis; hematotoxic (vipers) causes bleeding, local swelling, acute kidney injury.",
+        "Polyvalent antisnake venom (ASV) is the definitive treatment; given only to patients with signs of envenomation.",
+        "20WBCT (whole blood clotting test) is the bedside test for hematotoxic envenoming.",
+        "Even bites from non-venomous species need wound care and tetanus prophylaxis."
+      ],
+      "nhp_url": "https://www.nhp.gov.in/disease/non-communicable-disease/snake-bite",
+      "tags": ["emergency", "rural", "notifiable"]
+    },
+    {
+      "id": "rabies-dog-bite",
+      "name": "Rabies and dog bite",
+      "aliases": ["rabies", "dog bite", "animal bite"],
+      "summary": "Rabies is 100% fatal once symptomatic but 100% preventable with timely post-exposure prophylaxis (PEP). India accounts for a large share of global human rabies deaths.",
+      "key_facts": [
+        "Category I (licks on intact skin): no PEP needed; wash the area.",
+        "Category II (nibbling, minor scratch without bleeding): wound washing + anti-rabies vaccine.",
+        "Category III (transdermal bite, bleeding scratch, mucosal exposure, bat exposure): wound washing + vaccine + rabies immunoglobulin (RIG).",
+        "Wash the wound for 15 minutes with soap and running water as the first step.",
+        "Modern anti-rabies vaccines are given on days 0, 3, 7, 14, 28 (intramuscular) or using an intradermal regimen in AVCs."
+      ],
+      "nhp_url": "https://www.nhp.gov.in/disease/communicable-disease/rabies",
+      "tags": ["communicable", "emergency", "zoonotic"]
+    },
+    {
+      "id": "pneumonia",
+      "name": "Pneumonia",
+      "aliases": ["pneumonia", "chest infection", "lung infection"],
+      "summary": "Acute respiratory infection of the lungs, a leading cause of under-five mortality in India. IMNCI and facility-based IMNCI protocols guide management.",
+      "key_facts": [
+        "Child pneumonia signs (WHO/IMNCI): cough or difficult breathing plus fast breathing (RR >= 60 if < 2 months, >= 50 if 2-11 months, >= 40 if 1-5 years) or chest indrawing.",
+        "Danger signs: inability to drink, convulsions, lethargy, stridor, severe malnutrition.",
+        "First-line treatment for community-acquired pneumonia in adults: amoxicillin; add a macrolide for atypical cover when indicated.",
+        "Pneumococcal conjugate vaccine (PCV) is included in UIP and reduces childhood pneumonia.",
+        "Any infant with chest indrawing or any danger sign needs urgent referral."
+      ],
+      "nhp_url": "https://www.nhp.gov.in/disease/communicable-disease/pneumonia",
+      "tags": ["communicable", "paediatric", "respiratory"]
+    },
+    {
+      "id": "diabetes",
+      "name": "Diabetes mellitus (type 2)",
+      "aliases": ["diabetes", "type 2 diabetes", "t2dm", "sugar"],
+      "summary": "Chronic metabolic disorder of hyperglycaemia. India has one of the world's largest diabetes populations; ICMR-INDIAB estimates ~10% prevalence in adults with rising numbers.",
+      "key_facts": [
+        "Diagnosis (any one): fasting plasma glucose >= 126 mg/dL, 2-h post-75 g OGTT >= 200 mg/dL, HbA1c >= 6.5%, or classic symptoms with random glucose >= 200 mg/dL.",
+        "South Asians develop diabetes at a lower BMI; overweight cutoff is BMI >= 23 kg/m2 and obesity >= 25 kg/m2 per ICMR.",
+        "First-line pharmacotherapy is metformin plus lifestyle change (diet, physical activity, weight management).",
+        "Screen regularly for complications: retinopathy (annual eye exam), nephropathy (urine ACR, eGFR), neuropathy (foot exam), cardiovascular risk.",
+        "Target HbA1c is generally < 7% for most adults, with individualised goals in the elderly or those with long-standing disease."
+      ],
+      "nhp_url": "https://www.nhp.gov.in/disease/endocrinal/pancreas/diabetes-mellitus",
+      "tags": ["chronic", "metabolic", "non-communicable"]
+    },
+    {
+      "id": "hypertension",
+      "name": "Hypertension",
+      "aliases": ["hypertension", "high blood pressure", "bp"],
+      "summary": "Persistent elevation of blood pressure, a leading risk factor for stroke, ischaemic heart disease and chronic kidney disease in India.",
+      "key_facts": [
+        "Diagnostic threshold: office BP >= 140/90 mmHg on repeated measurements, or home BP >= 135/85 mmHg.",
+        "Lifestyle changes first: salt reduction (< 5 g/day), DASH-style diet, regular aerobic exercise, weight control, limit alcohol, stop tobacco.",
+        "First-line agents: ACE inhibitors or ARBs, calcium channel blockers, thiazide-like diuretics; choice is tailored to age, ethnicity, and comorbidity.",
+        "Target BP is generally < 140/90 mmHg, and < 130/80 mmHg for those with diabetes, CKD, or high cardiovascular risk.",
+        "India's HypertensionControl Initiative provides free screening and medicines at Health and Wellness Centres."
+      ],
+      "nhp_url": "https://www.nhp.gov.in/disease/cardio-vascular/hypertension",
+      "tags": ["chronic", "cardiovascular", "non-communicable"]
+    },
+    {
+      "id": "anemia",
+      "name": "Anaemia (iron-deficiency)",
+      "aliases": ["anemia", "anaemia", "low haemoglobin", "iron deficiency"],
+      "summary": "Anaemia is highly prevalent in India, especially in women and children. Iron deficiency is the leading cause; Anaemia Mukt Bharat is the national strategy.",
+      "key_facts": [
+        "WHO Hb cutoffs: < 11 g/dL in children 6-59 months and pregnant women; < 12 g/dL in non-pregnant women; < 13 g/dL in men.",
+        "Symptoms: fatigue, pallor, breathlessness on exertion, poor concentration, pica.",
+        "Workup: CBC with indices (microcytic hypochromic picture), serum ferritin low, iron studies, peripheral smear.",
+        "Treatment: oral iron (ferrous sulphate/fumarate) with vitamin C; IV iron if oral is poorly tolerated or ineffective.",
+        "Anaemia Mukt Bharat provides prophylactic iron-folic acid to adolescents, pregnant and lactating women."
+      ],
+      "nhp_url": "https://www.nhp.gov.in/disease/blood-lymphatic/anaemia",
+      "tags": ["chronic", "nutritional", "women-child-health"]
+    },
+    {
+      "id": "depression",
+      "name": "Depression",
+      "aliases": ["depression", "sadness", "low mood"],
+      "summary": "Common mental disorder with persistent low mood and loss of interest. India's National Mental Health Programme and Tele-MANAS helpline (14416) make care more accessible.",
+      "key_facts": [
+        "Core symptoms (nearly every day for >= 2 weeks): depressed mood, loss of interest, change in appetite or weight, sleep change, fatigue, feelings of worthlessness, poor concentration, thoughts of death.",
+        "Initial care includes psychological therapy (behavioural activation, CBT) and, for moderate-severe cases, antidepressants (SSRIs are usually first).",
+        "Crisis response: assess for suicidal ideation; connect to Tele-MANAS (14416), iCALL, Vandrevala Foundation, or the nearest psychiatric facility.",
+        "Comorbidities to screen for: anxiety, substance use, chronic pain, thyroid disease.",
+        "Suicide risk is highest in the recovery phase as energy returns before mood lifts; monitor closely."
+      ],
+      "nhp_url": "https://www.nhp.gov.in/disease/non-communicable-disease/depression",
+      "tags": ["mental-health", "non-communicable"]
+    },
+    {
+      "id": "covid19",
+      "name": "COVID-19",
+      "aliases": ["covid", "covid-19", "coronavirus", "sars-cov-2"],
+      "summary": "Respiratory illness caused by SARS-CoV-2. India's response integrates surveillance, free vaccination under the CoWIN platform, and clinical management guidelines.",
+      "key_facts": [
+        "Common symptoms: fever, cough, fatigue, sore throat, loss of smell/taste, headache, body aches.",
+        "Severe disease features: SpO2 < 94% on room air, respiratory rate > 24/min, persistent chest pain.",
+        "Mild cases are managed at home with symptom control, paracetamol, hydration, and self-isolation; high-risk groups are monitored closely.",
+        "Vaccines (Covishield, Covaxin, Corbevax, Covovax) are available free through the Universal Immunisation Programme.",
+        "Hand hygiene, mask use in crowded indoor spaces, and ventilation remain the simplest preventive steps."
+      ],
+      "nhp_url": "https://www.nhp.gov.in/disease/communicable-disease/novel-coronavirus-2019-ncov",
+      "tags": ["communicable", "respiratory"]
+    },
+    {
+      "id": "heat-stroke",
+      "name": "Heat stroke",
+      "aliases": ["heat stroke", "heat illness", "hyperthermia"],
+      "summary": "Life-threatening condition from exposure to extreme heat with impaired thermoregulation. Rising summer temperatures across India are increasing incidence; NDMA publishes annual Heat Action Plans.",
+      "key_facts": [
+        "Symptoms: core temperature > 40 degrees C, confusion/altered sensorium, hot dry skin or profuse sweating, rapid heartbeat.",
+        "Emergency: move to a cool shaded place, remove clothing, apply cool water with fanning, place ice packs at neck/axilla/groin, call 108.",
+        "Do not give fluids by mouth if the person is drowsy or confused; use IV fluids at a hospital.",
+        "At-risk groups: outdoor workers, children, older adults, people on certain medicines (diuretics, anticholinergics).",
+        "Prevention: drink water regularly, avoid outdoor work 12 pm-3 pm, wear light loose cotton, use ORS during peak heat."
+      ],
+      "nhp_url": "https://www.nhp.gov.in/healthlyliving/heat-wave",
+      "tags": ["emergency", "environmental"]
+    },
+    {
+      "id": "copd",
+      "name": "Chronic obstructive pulmonary disease (COPD)",
+      "aliases": ["copd", "chronic bronchitis", "emphysema"],
+      "summary": "Progressive airflow limitation from chronic airway disease. In India tobacco smoke, biomass fuel exposure, and outdoor air pollution are the main drivers.",
+      "key_facts": [
+        "Symptoms: chronic cough, sputum, progressive breathlessness on exertion.",
+        "Spirometry is diagnostic: post-bronchodilator FEV1/FVC < 0.70.",
+        "Management: smoking cessation, LPG stove conversion, inhaled bronchodilators (LAMA/LABA), inhaled steroids for selected patients, pulmonary rehabilitation, vaccines (influenza, pneumococcal).",
+        "Exacerbations are treated with short-acting bronchodilators, oral steroids, and antibiotics when infection is likely.",
+        "Pulse oximetry and arterial blood gas guide oxygen therapy; long-term oxygen for chronic hypoxaemia."
+      ],
+      "nhp_url": "https://www.nhp.gov.in/disease/respiratory/lungs/chronic-obstructive-pulmonary-disease-copd",
+      "tags": ["chronic", "respiratory", "non-communicable"]
+    }
+  ]
+}

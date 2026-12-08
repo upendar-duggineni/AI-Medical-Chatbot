@@ -31,3 +31,13 @@ def banned_drugs() -> dict:
 @lru_cache(maxsize=1)
 def vaccination_schedule() -> dict:
     return _load("vaccination_schedule.json")
+
+
+@lru_cache(maxsize=1)
+def nhp_conditions() -> dict:
+    return _load("nhp_conditions.json")
+
+
+@lru_cache(maxsize=1)
+def icmr_guidelines() -> dict:
+    return _load("icmr_guidelines.json")

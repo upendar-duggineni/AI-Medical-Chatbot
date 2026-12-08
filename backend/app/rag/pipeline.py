@@ -5,14 +5,22 @@ BM25 remains the default. Enable hybrid retrieval with:
 
 Safety checks always run before retrieval. Hybrid results must still pass the
 existing lexical coverage threshold before being sent to answer generation.
+
+When every local source comes up empty, the pipeline optionally reaches for a
+trusted-domain web search (``ENABLE_WEB_SEARCH=true``) before giving the
+NO_SOURCE message, so legitimate medical questions get an answer instead of
+an apology. See ``rag/web_search.py``.
 """
 
+import logging
 import os
 import re
 
 from . import safety
 from .answer import generate
 from .search import retrieve, split_items, tokenize  # split_items retained for compatibility
+
+logger = logging.getLogger("rag.pipeline")
 
 ATTRIBUTION = (
     "Information from MedlinePlus.gov, U.S. National Library of Medicine."
@@ -96,6 +104,59 @@ def _result(mode, answer, sources=None, debug=None):
     if os.getenv("RAG_DEBUG", "").lower() == "true" and debug is not None:
         out["debug"] = debug
     return out
+
+
+def _web_fallback_enabled() -> bool:
+    return os.getenv("ENABLE_WEB_SEARCH", "true").strip().lower() == "true"
+
+
+def _web_search_answer(
+    question: str,
+    intent: str,
+    personal: bool,
+    use_llm: bool,
+) -> tuple[str, list[dict]] | None:
+    """Last-resort agentic fallback: trusted-domain web search + LLM grounding.
+
+    Called only after every local RAG path (MedlinePlus, drug KBs, WHO fact
+    sheets, …) failed to return a usable passage. Returns ``None`` when the
+    web provider is disabled, misconfigured, returns no trusted-domain hits,
+    or the LLM cannot ground an answer on what came back.
+    """
+    if not _web_fallback_enabled():
+        return None
+    try:
+        from .web_search import search as _web_search
+    except Exception:
+        logger.exception("Web search module failed to import; skipping fallback")
+        return None
+    try:
+        web_hits = _web_search(question, k=5)
+    except Exception:
+        logger.exception("Web search fallback raised; treating as empty")
+        return None
+    if not web_hits:
+        return None
+
+    answer_text, mode = generate(
+        question,
+        web_hits,
+        personal=personal,
+        use_llm=use_llm,
+        intent=intent,
+    )
+    if mode == "no_answer" or not answer_text or not answer_text.strip():
+        return None
+
+    sources = [
+        {
+            "n": i,
+            "title": hit["chunk"]["title"],
+            "url": hit["chunk"]["url"],
+        }
+        for i, hit in enumerate(web_hits, start=1)
+    ]
+    return answer_text.strip(), sources
 
 
 def _split_symptom_list(question: str) -> list[str]:
@@ -182,11 +243,25 @@ def ask(question: str, use_llm: bool = True, intent: str = "overview") -> dict:
         out["red_flags"] = flags
         return out
 
+    def _no_source_or_web(debug_payload=None):
+        """Return a web-grounded answer when available, else NO_SOURCE."""
+        fallback = _web_search_answer(
+            q,
+            intent=intent,
+            personal=verdict.get("personal", False),
+            use_llm=use_llm,
+        )
+        if fallback is not None:
+            answer_text, sources = fallback
+            return _r("web_search", answer_text, sources=sources, debug=debug_payload)
+        return _r("no_source", NO_SOURCE, debug=debug_payload)
+
     # 2. Reject clearly unrelated questions.
     if clearly_out_of_scope(q):
         return _r("out_of_scope", OUT_OF_SCOPE_MESSAGE)
 
     if clearly_nonmedical_howto(q):
+        # Deliberate reject — don't web-search for bicycle-repair style questions.
         return _r("no_source", NO_SOURCE)
 
     # 2b. Optional LLM query rewrite (RAG_QUERY_REWRITE=true).
@@ -267,7 +342,7 @@ def ask(question: str, use_llm: bool = True, intent: str = "overview") -> dict:
         not direct_hits
         and max((float(h.get("coverage", 0.0)) for h in hits), default=0.0) < threshold
     ):
-        return _r("no_source", NO_SOURCE, debug=debug)
+        return _no_source_or_web(debug_payload=debug)
 
     # RRF scores are rank-fusion scores, not BM25 scores, so do not compare them
     # using the ordinary BM25 "half of best score" filter.
@@ -289,7 +364,7 @@ def ask(question: str, use_llm: bool = True, intent: str = "overview") -> dict:
     ]
 
     if not good:
-        return _r("no_source", NO_SOURCE, debug=debug)
+        return _no_source_or_web(debug_payload=debug)
 
     # 4. Generate an answer using only retained evidence passages.
     answer_text, mode = generate(
@@ -301,7 +376,7 @@ def ask(question: str, use_llm: bool = True, intent: str = "overview") -> dict:
     )
 
     if mode == "no_answer" or not answer_text or not answer_text.strip():
-        return _r("no_source", NO_SOURCE, debug=debug)
+        return _no_source_or_web(debug_payload=debug)
 
     # 5. Keep the existing API source metadata format.
     sources = [
