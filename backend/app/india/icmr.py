@@ -9,7 +9,7 @@ from __future__ import annotations
 from typing import Any
 
 from .data_loader import icmr_guidelines
-from .nhp import _STOPWORDS, _WORD, _tokens  # share tokenizer + stopword set
+from .nhp import _tokens  # share tokenizer + stopword set
 
 
 def _as_hit(entry: dict, score: float) -> dict:

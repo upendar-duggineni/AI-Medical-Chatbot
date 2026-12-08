@@ -39,8 +39,7 @@ Three guarantees the graph gives on top of the legacy loop:
 from __future__ import annotations
 
 import logging
-import os
-from typing import Any, Optional, TypedDict
+from typing import Any, TypedDict
 
 from . import safety as safety_mod
 from .answer import generate
@@ -79,19 +78,19 @@ class GraphState(TypedDict, total=False):
     use_llm: bool
     history: list[dict]
     intent: str
-    topic: Optional[str]
+    topic: str | None
     primary_tool: str
     india_context: bool
     tools_tried: list[str]
-    reference_source: Optional[str]
+    reference_source: str | None
     red_flags: list[str]
     personal: bool
     hits: list[dict]
     answer: str
     sources: list[dict]
     mode: str
-    next_step: Optional[str]
-    risk: Optional[str]
+    next_step: str | None
+    risk: str | None
     trace: list[str]
     done: bool
 

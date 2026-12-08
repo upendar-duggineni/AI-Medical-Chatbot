@@ -6,7 +6,6 @@ import pytest
 from app.india import icmr, nhp
 from app.rag import graph as graph_mod
 
-
 # ---------------------------------------------------------------- NHP search
 
 def test_nhp_search_finds_dengue():

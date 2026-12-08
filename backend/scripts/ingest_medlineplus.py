@@ -34,7 +34,7 @@ MAX_TEXT_METADATA = 3500   # Pinecone per-vector metadata limit is 40KB; keep te
 
 def _chunk_id(chunk: dict, index: int) -> str:
     topic_id = str(chunk.get("topic_id") or chunk.get("title") or "")
-    digest = sha1(f"{topic_id}::{index}::{chunk.get('text', '')[:120]}".encode("utf-8")).hexdigest()[:20]
+    digest = sha1(f"{topic_id}::{index}::{chunk.get('text', '')[:120]}".encode()).hexdigest()[:20]
     return f"ml-{digest}"
 
 
